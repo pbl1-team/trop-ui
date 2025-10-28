@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 
-// UWAGA: to jest już Client Component, więc { ssr:false } jest dozwolone tutaj
-const Map = dynamic(() => import("./LandingMap"), {ssr: false});
+type MapProps = { position: [number, number]; zoom?: number };
 
-type Props = { position: [number, number]; zoom?: number };
+// Tell dynamic what props the component takes
+const Map = dynamic<MapProps>(() => import("./LandingMap"), { ssr: false });
 
-export default function MapClient(props: Props) {
+export default function MapClient(props: MapProps) {
     return <Map {...props} />;
 }

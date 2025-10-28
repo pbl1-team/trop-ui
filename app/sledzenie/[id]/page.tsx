@@ -94,7 +94,6 @@ export default function TrackingPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-    const pollRef = useRef<NodeJS.Timer | null>(null);
 
     const fetchStatus = async (silent = false) => {
         if (!id) return;
@@ -118,9 +117,8 @@ export default function TrackingPage() {
     useEffect(() => {
         fetchStatus(false);
         // Prosty polling co 3 sekundy
-        pollRef.current = setInterval(() => fetchStatus(true), 3000);
-        return () => { if (pollRef.current) clearInterval(pollRef.current); };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        setInterval(() => fetchStatus(true), 3000);
+
     }, [id]);
 
     const meta: StatusMeta = useMemo(() => {
