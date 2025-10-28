@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {Bricolage_Grotesque, Geist, Geist_Mono, Inter} from "next/font/google";
 import "./globals.css";
+import Providers from "@/app/Providers";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage-grotesque",
@@ -25,9 +26,12 @@ export default function RootLayout({
   return (
     <html lang="pl">
       <body
-        className={` ${bricolage.variable} ${inter.variable} antialiased `}
+        className={` ${bricolage.variable} ${inter.variable} antialiased`}
       >
-        {children}
+      <Providers>
+          {children}
+      </Providers>
+
       </body>
     </html>
   );
